@@ -1,0 +1,287 @@
+/* ============================================
+   register.css — Extiende login.css
+   Efecto Libro: página derecha (form) + 
+   página izquierda (confirmación) que se abre
+   ============================================ */
+
+/* --- Contenedor Libro --- */
+.libro {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+
+    /* Empieza como solo la página derecha (como el login) */
+    transform: translateX(0);
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* --- Página Derecha (formulario) --- */
+.pagina-derecha {
+    width: 375px;
+    background: var(--color-1);
+    padding: 80px 10px 70px 10px;
+    border-radius: 0px 10px 10px 0px;
+    color: var(--color-13);
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.pagina-derecha h1 {
+    font-size: 30px;
+    text-align: center;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* --- Lomo del libro (divisor central) --- */
+.lomo {
+    width: 0px;
+    background: linear-gradient(to right, #9ab8c8, var(--color-4), #9ab8c8);
+    flex-shrink: 0;
+    transition: width 0.5s ease;
+    position: relative;
+    z-index: 3;
+    box-shadow: none;
+}
+
+/* --- Página Izquierda (confirmación) --- */
+.pagina-izquierda {
+    width: 0px;
+    overflow: hidden;
+    background: var(--color-9);
+    border-radius: 10px 0px 0px 10px;
+    color: var(--color-1);
+    flex-shrink: 0;
+    transition: width 0.6s cubic-bezier(0.77, 0, 0.18, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.izquierda-contenido {
+    width: 375px;         /* ancho fijo para que el contenido no se comprima */
+    padding: 60px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* --- Ícono check --- */
+.icono-check {
+    font-size: 54px;
+    color: var(--color-3);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.izquierda-contenido h1 {
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+}
+
+.izquierda-contenido p {
+    font-size: 14px;
+    text-align: center;
+    color: var(--color-3);
+    max-width: 260px;
+    line-height: 1.6;
+}
+
+/* --- Resumen de datos --- */
+.resumen {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 6px 0 4px 0;
+}
+
+.resumen-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--color-1);
+    word-break: break-all;
+}
+
+.resumen-item i {
+    font-size: 18px;
+    color: var(--color-4);
+    flex-shrink: 0;
+}
+
+/* --- Botón Finalizar --- */
+.finalizarBtn {
+    width: 80%;
+    height: 38px;
+    background-color: var(--color-3);
+    border: none;
+    border-radius: 5px;
+    color: var(--color-11);
+    cursor: pointer;
+    font-size: 18px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.15s ease;
+    margin-top: 4px;
+}
+
+.finalizarBtn:hover {
+    background-color: var(--color-4);
+    transform: translateY(-1px);
+}
+
+/* --- Enlace volver al login --- */
+.volver-login {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgb(255, 180, 80);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.2s;
+    margin-top: 6px;
+}
+
+.volver-login:hover {
+    color: rgb(255, 210, 130);
+}
+
+/* ============================================
+   Estado ABIERTO — clase añadida por JS
+   cuando el usuario da clic en Continuar
+   ============================================ */
+.libro.abierto .pagina-izquierda {
+    width: 375px;
+}
+
+.libro.abierto .lomo {
+    width: 6px;
+    box-shadow: 4px 0 8px rgba(0,0,0,0.35), -4px 0 8px rgba(0,0,0,0.35);
+}
+
+/* Desplaza todo el libro hacia la derecha para centrarlo */
+.libro.abierto {
+    transform: translateX(-190px); /* mitad de la página izquierda */
+}
+
+/* ============================================
+   Inputs con ícono (sobrescribe/extiende .entradas)
+   ============================================ */
+.pagina-derecha .entradas {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.pagina-derecha .entradas input {
+    width: 90%;
+    height: 70%;
+    padding-left: 40px;   /* espacio para el ícono */
+    padding-right: 36px;
+    font-size: 16px;
+    border: 1px solid var(--color-3);
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pagina-derecha .entradas input:focus {
+    border-color: var(--color-7);
+    box-shadow: 0 0 0 3px rgba(68, 143, 175, 0.18);
+}
+
+/* Ícono a la izquierda del input */
+.icono-input {
+    position: absolute;
+    top: 50%;
+    left: 22px;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--color-6);
+    pointer-events: none;
+}
+
+/* Botón ojo para mostrar/ocultar contraseña */
+.toggle-pass {
+    position: absolute;
+    top: 50%;
+    right: 22px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--color-6);
+    padding: 0;
+    line-height: 1;
+}
+
+.toggle-pass:hover {
+    color: var(--color-9);
+}
+
+/* --- Botón Continuar --- */
+.continuarBtn {
+    width: 80%;
+    height: 35px;
+    background-color: var(--color-9);
+    border: none;
+    border-radius: 5px;
+    color: var(--color-1);
+    cursor: pointer;
+    font-size: 20px;
+    font-family: "Poppins", sans-serif;
+    transition: background 0.3s ease, transform 0.15s ease;
+}
+
+.continuarBtn:hover {
+    background-color: var(--color-10);
+    transform: translateY(-1px);
+}
+
+/* ============================================
+   Responsivo
+   ============================================ */
+@media (max-width: 480px) {
+    .libro.abierto {
+        transform: translateX(0);
+        flex-direction: column;
+    }
+
+    .libro.abierto .pagina-izquierda {
+        width: 100%;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .pagina-derecha {
+        border-radius: 0 0 10px 10px;
+        width: 100%;
+    }
+
+    .izquierda-contenido {
+        width: 100%;
+    }
+
+    .lomo {
+        width: 100%;
+        height: 0;
+    }
+
+    .libro.abierto .lomo {
+        width: 100%;
+        height: 4px;
+    }
+}

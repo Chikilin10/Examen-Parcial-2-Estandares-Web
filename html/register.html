@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="../css/register.css">
+    <title>Registro | Tarea 1 | Elías Lemus</title>
+</head>
+
+<body>
+
+    <div class="libro" id="libro">
+
+        <!-- Página Izquierda: Confirmación -->
+        <div class="pagina-izquierda" id="paginaIzquierda">
+            <div class="izquierda-contenido">
+                <div class="icono-check">
+                    <i class='bx bx-check-circle'></i>
+                </div>
+                <h1>¡Casi Listo!</h1>
+                <p>Confirma tus datos para finalizar tu registro.</p>
+
+                <div class="resumen" id="resumen">
+                    <div class="resumen-item">
+                        <i class='bx bx-user'></i>
+                        <span id="resumen-nombre">—</span>
+                    </div>
+                    <div class="resumen-item">
+                        <i class='bx bx-envelope'></i>
+                        <span id="resumen-correo">—</span>
+                    </div>
+                    <div class="resumen-item">
+                        <i class='bx bx-lock-alt'></i>
+                        <span id="resumen-pass">••••••••</span>
+                    </div>
+                </div>
+
+                <button class="finalizarBtn" id="finalizarBtn">Finalizar</button>
+
+                <a href="../html/login.html" class="volver-login">
+                    <i class='bx bx-arrow-back'></i> Volver al Login
+                </a>
+            </div>
+        </div>
+
+        <!-- Lomo del libro -->
+        <div class="lomo"></div>
+
+        <!-- Página Derecha: Formulario -->
+        <div class="pagina-derecha">
+            <form id="formRegistro" action="" novalidate>
+                <h1>Crear Cuenta</h1>
+
+                <div class="entradas">
+                    <i class='bx bx-user icono-input'></i>
+                    <input type="text" id="nombre" placeholder="Nombre completo" required>
+                </div>
+
+                <div class="entradas">
+                    <i class='bx bx-envelope icono-input'></i>
+                    <input type="email" id="correo" placeholder="Correo electrónico" required>
+                </div>
+
+                <div class="entradas">
+                    <i class='bx bx-lock-alt icono-input'></i>
+                    <input type="password" id="contrasena" placeholder="Contraseña" required>
+                    <button type="button" class="toggle-pass" id="togglePass">
+                        <i class='bx bx-hide' id="iconoOjo"></i>
+                    </button>
+                </div>
+
+                <div class="button">
+                    <button type="submit" class="continuarBtn">Continuar</button>
+                </div>
+
+                <div class="registrarse">
+                    <a href="../html/login.html">
+                        ¿Ya tienes cuenta? Inicia sesión
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script src="register.js"></script>
+</body>
+
+</html>
